@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="OpenIddict.AspNetCore" />
+    <PackageReference Include="OpenIddict.EntityFrameworkCore" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Application/LocalExchange.MailMcp.Application.csproj" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Infrastructure/LocalExchange.MailMcp.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

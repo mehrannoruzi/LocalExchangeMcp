@@ -1,0 +1,45 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages"
+  xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">
+  <soap:Header>
+    <t:ServerVersionInfo MajorVersion="15" MinorVersion="2" MajorBuildNumber="999" MinorBuildNumber="1" Version="Exchange2016" />
+  </soap:Header>
+  <soap:Body>
+    <m:GetItemResponse>
+      <m:ResponseMessages>
+        <m:GetItemResponseMessage ResponseClass="Success">
+          <m:ResponseCode>NoError</m:ResponseCode>
+          <m:Items>
+            <t:MeetingRequest>
+              <t:ItemId Id="fixture-invitation" ChangeKey="fixture-invitation-revision" />
+              <t:ItemClass>IPM.Schedule.Meeting.Request</t:ItemClass>
+              <t:Subject>Fixture event invitation</t:Subject>
+              <t:Body BodyType="HTML">&lt;p&gt;Fixture full content&lt;/p&gt;</t:Body>
+              <t:Attachments>
+                <t:FileAttachment>
+                  <t:AttachmentId Id="fixture-attachment" />
+                  <t:Name>fixture.txt</t:Name>
+                  <t:ContentType>text/plain</t:ContentType>
+                  <t:Size>12</t:Size>
+                </t:FileAttachment>
+              </t:Attachments>
+              <t:DateTimeReceived>2026-11-28T09:12:00+03:30</t:DateTimeReceived>
+              <t:HasAttachments>true</t:HasAttachments>
+              <t:Importance>Normal</t:Importance>
+              <t:ConversationId Id="fixture-invitation-thread" />
+              <t:UniqueBody BodyType="HTML">&lt;p&gt;متن ساختگی&lt;/p&gt;</t:UniqueBody>
+              <t:ToRecipients>
+                <t:Mailbox>
+                  <t:Name>Fixture Recipient</t:Name>
+                  <t:EmailAddress>recipient@example.invalid</t:EmailAddress>
+                  <t:RoutingType>SMTP</t:RoutingType>
+                </t:Mailbox>
+              </t:ToRecipients>
+              <t:IsRead>true</t:IsRead>
+            </t:MeetingRequest>
+          </m:Items>
+        </m:GetItemResponseMessage>
+      </m:ResponseMessages>
+    </m:GetItemResponse>
+  </soap:Body>
+</soap:Envelope>

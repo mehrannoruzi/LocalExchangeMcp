@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="HtmlSanitizer" />
+    <PackageReference Include="Markdig" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Domain/LocalExchange.MailMcp.Domain.csproj" />
+  </ItemGroup>
+</Project>

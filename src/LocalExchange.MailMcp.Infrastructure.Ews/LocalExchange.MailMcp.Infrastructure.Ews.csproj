@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+    <InternalsVisibleTo Include="LocalExchange.MailMcp.Ews.ContractTests" />
+    <InternalsVisibleTo Include="LocalExchange.MailMcp.McpTests" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Application/LocalExchange.MailMcp.Application.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="ModelContextProtocol" />
+    <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="Testcontainers.Redis" />
+    <PackageReference Include="coverlet.MTP" PrivateAssets="all" />
+    <PackageReference Include="WireMock.Net" />
+    <ProjectReference Include="../../src/LocalExchange.MailMcp.Server/LocalExchange.MailMcp.Server.csproj" />
+    <ProjectReference Include="../../src/LocalExchange.MailMcp.Stdio/LocalExchange.MailMcp.Stdio.csproj" ReferenceOutputAssembly="false" />
+    <None Include="../LocalExchange.MailMcp.Ews.ContractTests/Fixtures/get-folder.xml" Link="Fixtures/get-folder.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../LocalExchange.MailMcp.Ews.ContractTests/Fixtures/resolve-names.xml" Link="Fixtures/resolve-names.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

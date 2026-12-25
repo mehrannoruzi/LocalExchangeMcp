@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: localexchange-mailmcp
+data:
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_URLS: http://+:8080;http://+:9090
+  Server__PublicBaseUrl: https://mcp-mail.example.test
+  OAuth__Issuer: https://mcp-mail.example.test/
+  OAuth__Enabled: "true"
+  OAuth__UseEphemeralKeys: "false"
+  Health__ProbeEws: "false"

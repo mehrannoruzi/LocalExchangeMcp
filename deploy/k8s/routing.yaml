@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: localexchange-mailmcp
+spec:
+  selector:
+    app: localexchange-mailmcp
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: localexchange-mailmcp-metrics
+spec:
+  selector:
+    app: localexchange-mailmcp
+  ports:
+    - name: metrics
+      port: 9090
+      targetPort: metrics
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: localexchange-mailmcp
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "120"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [mcp-mail.example.test]
+      secretName: localexchange-mailmcp-tls
+  rules:
+    - host: mcp-mail.example.test
+      http:
+        paths:
+          - path: /mcp
+            pathType: Exact
+            backend: &http
+              service:
+                name: localexchange-mailmcp
+                port:
+                  name: http
+          - path: /oauth
+            pathType: Prefix
+            backend: *http
+          - path: /account
+            pathType: Prefix
+            backend: *http
+          - path: /.well-known
+            pathType: Prefix
+            backend: *http

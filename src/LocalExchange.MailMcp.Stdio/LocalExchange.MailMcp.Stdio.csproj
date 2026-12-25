@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="ModelContextProtocol" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Server/LocalExchange.MailMcp.Server.csproj" />
+  </ItemGroup>
+</Project>

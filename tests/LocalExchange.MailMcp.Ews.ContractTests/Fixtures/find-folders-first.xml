@@ -1,0 +1,34 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages"
+  xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">
+  <soap:Header>
+    <t:ServerVersionInfo MajorVersion="15" MinorVersion="2" MajorBuildNumber="999" MinorBuildNumber="1" Version="Exchange2016" />
+  </soap:Header>
+  <soap:Body>
+    <m:FindFolderResponse>
+      <m:ResponseMessages>
+        <m:FindFolderResponseMessage ResponseClass="Success">
+          <m:ResponseCode>NoError</m:ResponseCode>
+          <m:RootFolder TotalItemsInView="3" IndexedPagingOffset="2" IncludesLastItemInRange="false">
+            <t:Folders>
+              <t:Folder>
+                <t:FolderId Id="fixture-inbox" />
+                <t:ParentFolderId Id="fixture-root" />
+                <t:FolderClass>IPF.Note</t:FolderClass>
+                <t:DisplayName>نمونه ورودی</t:DisplayName>
+                <t:TotalCount>7</t:TotalCount>
+                <t:ChildFolderCount>1</t:ChildFolderCount>
+                <t:UnreadCount>2</t:UnreadCount>
+              </t:Folder>
+              <t:CalendarFolder>
+                <t:FolderId Id="fixture-calendar" />
+                <t:FolderClass>IPF.Appointment</t:FolderClass>
+                <t:DisplayName>Fixture Calendar</t:DisplayName>
+              </t:CalendarFolder>
+            </t:Folders>
+          </m:RootFolder>
+        </m:FindFolderResponseMessage>
+      </m:ResponseMessages>
+    </m:FindFolderResponse>
+  </soap:Body>
+</soap:Envelope>

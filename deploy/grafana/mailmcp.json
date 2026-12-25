@@ -1,0 +1,36 @@
+{
+  "title": "LocalExchange Mail MCP",
+  "uid": "localexchange-mail-mcp",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Tool calls per second",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "refId": "A", "expr": "sum by (tool, outcome) (rate(mailmcp_tool_calls_total[5m]))" }]
+    },
+    {
+      "id": 2,
+      "title": "Tool latency p95 in seconds",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, tool) (rate(mailmcp_tool_duration_seconds_bucket[5m])))" }]
+    },
+    {
+      "id": 3,
+      "title": "Exchange requests by response code",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (response_code) (rate(mailmcp_ews_requests_total[5m]))" }]
+    },
+    {
+      "id": 4,
+      "title": "Confirmation results",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (type, result) (rate(mailmcp_confirmations_total[5m]))" }]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages"
+  xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">
+  <soap:Header>
+    <t:ServerVersionInfo MajorVersion="15" MinorVersion="2" MajorBuildNumber="999" MinorBuildNumber="1" Version="Exchange2016" />
+  </soap:Header>
+  <soap:Body>
+    <m:FindItemResponse>
+      <m:ResponseMessages>
+        <m:FindItemResponseMessage ResponseClass="Success">
+          <m:ResponseCode>NoError</m:ResponseCode>
+          <m:RootFolder TotalItemsInView="3" IndexedPagingOffset="1" IncludesLastItemInRange="false">
+            <t:Items>
+              <t:Message>
+                <t:ItemId Id="fixture-message" ChangeKey="fixture-change" />
+                <t:Subject>عنوان ساختگی</t:Subject>
+                <t:DateTimeReceived>2026-11-28T05:42:00Z</t:DateTimeReceived>
+                <t:HasAttachments>true</t:HasAttachments>
+                <t:Importance>High</t:Importance>
+                <t:ExtendedProperty>
+                  <t:ExtendedFieldURI PropertyTag="0x5d02" PropertyType="String" />
+                  <t:Value>sender@example.invalid</t:Value>
+                </t:ExtendedProperty>
+                <t:ConversationId Id="fixture-thread" />
+                <t:Preview>پیش‌نمایش ساختگی</t:Preview>
+                <t:From><t:Mailbox><t:Name>کاربر ساختگی</t:Name></t:Mailbox></t:From>
+                <t:IsRead>false</t:IsRead>
+              </t:Message>
+            </t:Items>
+          </m:RootFolder>
+        </m:FindItemResponseMessage>
+      </m:ResponseMessages>
+    </m:FindItemResponse>
+  </soap:Body>
+</soap:Envelope>

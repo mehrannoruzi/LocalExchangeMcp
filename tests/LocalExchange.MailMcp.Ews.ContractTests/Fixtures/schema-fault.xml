@@ -1,0 +1,10 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:e="http://schemas.microsoft.com/exchange/services/2006/errors">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>Fixture schema error</faultstring>
+      <detail><e:ResponseCode>ErrorInvalidServerVersion</e:ResponseCode></detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

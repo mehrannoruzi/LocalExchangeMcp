@@ -1,0 +1,33 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:m="http://schemas.microsoft.com/exchange/services/2006/messages"
+  xmlns:t="http://schemas.microsoft.com/exchange/services/2006/types">
+  <soap:Header>
+    <t:ServerVersionInfo MajorVersion="15" MinorVersion="2" MajorBuildNumber="999" MinorBuildNumber="1" Version="Exchange2016" />
+  </soap:Header>
+  <soap:Body>
+    <m:FindItemResponse>
+      <m:ResponseMessages>
+        <m:FindItemResponseMessage ResponseClass="Success">
+          <m:ResponseCode>NoError</m:ResponseCode>
+          <m:RootFolder TotalItemsInView="1" IncludesLastItemInRange="true">
+            <t:Items>
+              <t:CalendarItem>
+                <t:ItemId Id="fixture-event" ChangeKey="fixture-revision" />
+                <t:Subject>جلسهٔ ساختگی</t:Subject>
+                <t:Start>2026-11-28T09:30:00+03:30</t:Start>
+                <t:End>2026-11-28T10:30:00+03:30</t:End>
+                <t:IsAllDayEvent>false</t:IsAllDayEvent>
+                <t:LegacyFreeBusyStatus>Busy</t:LegacyFreeBusyStatus>
+                <t:Location>Fixture Room</t:Location>
+                <t:CalendarItemType>Occurrence</t:CalendarItemType>
+                <t:MyResponseType>Organizer</t:MyResponseType>
+                <t:Organizer><t:Mailbox><t:Name>Fixture Organizer</t:Name></t:Mailbox></t:Organizer>
+                <t:IsOnlineMeeting>true</t:IsOnlineMeeting>
+              </t:CalendarItem>
+            </t:Items>
+          </m:RootFolder>
+        </m:FindItemResponseMessage>
+      </m:ResponseMessages>
+    </m:FindItemResponse>
+  </soap:Body>
+</soap:Envelope>

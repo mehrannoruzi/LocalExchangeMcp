@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Elastic.Serilog.Sinks" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" />
+    <PackageReference Include="Sentry.AspNetCore" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Application/LocalExchange.MailMcp.Application.csproj" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Infrastructure/LocalExchange.MailMcp.Infrastructure.csproj" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Infrastructure.Ews/LocalExchange.MailMcp.Infrastructure.Ews.csproj" />
+    <ProjectReference Include="../LocalExchange.MailMcp.Identity/LocalExchange.MailMcp.Identity.csproj" />
+    <Content Include="../../appSettings.json" Link="appSettings.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

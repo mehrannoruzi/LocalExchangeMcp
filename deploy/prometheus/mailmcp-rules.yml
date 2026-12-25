@@ -1,0 +1,17 @@
+groups:
+  - name: localexchange-mail-mcp
+    rules:
+      - alert: MailMcpHighReadLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(mailmcp_tool_duration_seconds_bucket{tool=~"mail_(list|get|search).*|calendar_(list|get).*"}[5m]))) > 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: MCP read p95 exceeds two seconds
+      - alert: MailMcpExchangeUnavailable
+        expr: sum(rate(mailmcp_ews_requests_total{response_code=~"502|503|transport_error"}[5m])) > 0.2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Multiple Exchange requests are failing
