@@ -29,7 +29,39 @@ dotnet test --no-build
 
 برای اولین آزمایش، با حساب تست از دستیار بخواهید فقط پوشه‌های صندوق را فهرست کند. [فهرست ۲۶ ابزار و نمونهٔ ورودی و خروجی](docs/02-flows-and-tools.md) و [معماری سرور](docs/01-technical-spec.md) جزئیات بیشتری دارند.
 
+## اتصال به ChatGPT
+
+ChatGPT به نسخهٔ در حال اجرای سرور متصل می‌شود. آدرس مخزن GitHub، مسیر فایل اجرایی و فرمان محلی `stdio` برای این اتصال کاربرد ندارند. عمومی بودن مخزن هم برای اتصال لازم نیست.
+
+### ۱. آماده‌سازی سرور
+
+نسخهٔ HTTP یعنی `LocalExchange.MailMcp.Server` را طبق [راهنمای استقرار](docs/runbook.md) با SQL Server، Redis و گواهی‌های لازم راه‌اندازی کنید. سرور باید به Exchange دسترسی داشته باشد. برای اتصال مستقیم، فقط سرویس MCP را از طریق HTTPS معتبر در دسترس ChatGPT بگذارید. برای شبکهٔ خصوصی می‌توانید در صورت پشتیبانی فضای کاری از **Secure MCP Tunnel** استفاده کنید.
+
+برای اتصال مستقیم، دامنه‌های نمونهٔ زیر را در محیط اجرا با نشانی‌های واقعی جایگزین کنید.
+
+| تنظیم | مقدار نمونه |
+| --- | --- |
+| `Server__PublicBaseUrl` | `https://mcp-mail.example.test` |
+| `OAuth__Enabled` | `true` |
+| `OAuth__Issuer` | `https://mcp-mail.example.test/` |
+| `Ews__Url` | `https://mail.example.test/EWS/Exchange.asmx` |
+| `Ews__DefaultDomain` | `EXAMPLE` |
+| `OAuth__UpnDomain` | `example.test` |
+
+### ۲. افزودن سرور در نسخهٔ وب ChatGPT
+
+1. در **Plugins** روی **+** بزنید و **Add custom MCP server** را انتخاب کنید. اگر رابط کاربری شما بخش **Apps** دارد، از **Settings → Apps → Create** وارد شوید. نمایش این گزینه به مجوز حساب و فضای کاری بستگی دارد.
+2. نام را `LocalExchangeMcp` بگذارید. برای اتصال مستقیم، در **Server URL** نشانی کامل سرور خود را با مسیر `/mcp` وارد کنید، مثلاً `https://mcp-mail.example.test/mcp`. اگر تونل دارید، گزینهٔ **Tunnel** را انتخاب کنید.
+3. برای **Authentication** گزینهٔ **OAuth** و در صورت نمایش روش ثبت کلاینت، **Dynamic Client Registration (DCR)** را انتخاب کنید. نام کاربری و رمز Exchange را در فیلدهای Client ID و Client Secret وارد نکنید.
+4. هشدار دسترسی را بخوانید و در صورت موافقت **Create as a plugin** را بزنید. اگر **Scan Tools** نمایش داده شد، آن را اجرا کنید. افزونه را نصب کنید و هنگام درخواست اتصال، نشانی صفحهٔ ورود سرور خود را بررسی کنید. سپس با حساب آزمایشی وارد شوید و مجوزهای لازم را تأیید کنید.
+5. گفت‌وگوی تازه‌ای باز کنید، افزونه را انتخاب کنید و برای آزمایش بنویسید «با LocalExchangeMcp فقط نام پوشه‌های ایمیلم را فهرست کن و هیچ تغییری نده.» این درخواست ابزار `mail_list_folders` را آزمایش می‌کند.
+
+**اگر ورود با خطای redirect URI متوقف شد**، نشانی بازگشت نمایش‌داده‌شده در ChatGPT را با فهرست `OAuth:AllowedRedirectUriPrefixes` در [تنظیمات](appSettings.json) مقایسه کنید. سرور نشانی HTTPS را دقیقاً تطبیق می‌دهد. اگر نشانی تأییدشده در فهرست نیست، آن را با `OAuth__AllowedRedirectUriPrefixes__5` یا اولین شمارهٔ آزاد اضافه کنید و سرویس را راه‌اندازی مجدد کنید.
+
+[راهنمای رسمی اتصال MCP در ChatGPT](https://developers.openai.com/api/docs/guides/custom-mcp-server) · [مجوزها و تنظیمات فضای کاری](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
 ## English setup guide
+
 `LocalExchange.MailMcp` is a .NET 10 MCP server for on-premises Exchange. It exposes 26 tools and four prompts over Streamable HTTP and stdio. HTTP uses OAuth 2.1 authorization code with PKCE. The server hosts a Persian sign-in and consent page, validates the user's credentials through Exchange, and grants scoped access to that mailbox.
 
 [Technical specification](docs/01-technical-spec.md) · [MCP contract](docs/02-flows-and-tools.md) · [Development evidence](docs/PROGRESS.md) · [Operations runbook](docs/runbook.md)
